@@ -10,6 +10,10 @@ public class MealRepository(MealPlanDbContext dbContext) : IMealRepository
     public Task<List<Meal>> GetAllAsync(CancellationToken cancellationToken) =>
         dbContext.Meals.AsNoTracking().ToListAsync(cancellationToken);
 
+    public Task<Meal?> GetByMealIdAsync(string mealId, CancellationToken cancellationToken) =>
+        dbContext.Meals.AsNoTracking()
+            .FirstOrDefaultAsync(m => m.MealId == mealId, cancellationToken);
+
     public Task<Meal?> GetByMealIdAndUserIdAsync(string mealId, string userId, CancellationToken cancellationToken) =>
         dbContext.Meals.AsNoTracking()
             .FirstOrDefaultAsync(m => m.MealId == mealId && m.UserId == userId, cancellationToken);

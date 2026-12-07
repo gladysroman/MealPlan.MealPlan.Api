@@ -19,3 +19,11 @@ dotnet user-secrets set "Seed:DevPassword" "<a password of your choice>" --proje
 ```
 
 Without it the API still runs, but nobody can sign in.
+
+## Endpoints that do not need sign-in
+
+Every endpoint requires sign-in unless it says otherwise. These do not:
+
+- `GET /meals/{mealId}` returns one meal with its owner's `user_id`, nutrition, allergens, and side dishes,
+  whoever owns it. It answers `204 No Content` when there is no such meal. Meals have no private setting yet, so every meal
+  can be read by anyone who has its id.

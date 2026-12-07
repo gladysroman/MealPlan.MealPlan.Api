@@ -14,6 +14,11 @@ public class SideDishRepository(MealPlanDbContext dbContext) : ISideDishReposito
         dbContext.SideDishes.AsNoTracking()
             .FirstOrDefaultAsync(s => s.SideDishId == sideDishId && s.UserId == userId, cancellationToken);
 
+    public Task<List<SideDish>> GetByMealIdAsync(string mealId, CancellationToken cancellationToken) =>
+        dbContext.SideDishes.AsNoTracking()
+            .Where(s => s.MealId == mealId)
+            .ToListAsync(cancellationToken);
+
     public Task<List<SideDish>> GetByMealIdAndUserIdAsync(string mealId, string userId, CancellationToken cancellationToken) =>
         dbContext.SideDishes.AsNoTracking()
             .Where(s => s.MealId == mealId && s.UserId == userId)
