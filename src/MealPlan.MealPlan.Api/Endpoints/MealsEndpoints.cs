@@ -26,6 +26,14 @@ public static class MealsEndpoints
             })
             .RequireSelf();
 
+        app.MapGet("/meals/{mealId}",
+            async (string mealId, MealPlansService service, CancellationToken cancellationToken) =>
+            {
+                var mealPlan = await service.GetMealPlanByMealIdAsync(mealId, cancellationToken);
+                return mealPlan is null ? Results.NoContent() : Results.Ok(mealPlan);
+            })
+            .AllowAnonymous();
+
         app.MapPost("/meals",
             async (CreateMealRequest request, ClaimsPrincipal user, MealsService service, CancellationToken cancellationToken) =>
             {

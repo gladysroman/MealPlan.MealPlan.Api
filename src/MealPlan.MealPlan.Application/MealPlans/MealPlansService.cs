@@ -18,6 +18,19 @@ public class MealPlansService(IMealRepository mealRepository, ISideDishRepositor
         return MealPlanResponse.From(meal, sideDishes);
     }
 
+    public async Task<MealPlanResponse?> GetMealPlanByMealIdAsync(string mealId, CancellationToken cancellationToken)
+    {
+        var meal = await mealRepository.GetByMealIdAsync(mealId, cancellationToken);
+        if (meal is null)
+        {
+            return null;
+        }
+
+        var sideDishes = await sideDishRepository.GetByMealIdAsync(mealId, cancellationToken);
+
+        return MealPlanResponse.From(meal, sideDishes);
+    }
+
     public async Task<List<MealPlanResponse>> GetAllMealPlansAsync(string userId, CancellationToken cancellationToken)
     {
         var meals = await mealRepository.GetByUserIdAsync(userId, cancellationToken);

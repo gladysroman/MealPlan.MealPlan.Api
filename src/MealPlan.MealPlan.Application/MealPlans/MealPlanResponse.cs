@@ -6,6 +6,7 @@ namespace MealPlan.MealPlan.Application.MealPlans;
 
 public record MealPlanResponse(
     [property: JsonPropertyName("meal_id")] string MealId,
+    [property: JsonPropertyName("user_id")] string UserId,
     [property: JsonPropertyName("meal_name")] string MealName,
     [property: JsonPropertyName("meal_description")] string MealDescription,
     [property: JsonPropertyName("prep_time_minutes")] int PrepTimeMinutes,
@@ -23,6 +24,7 @@ public record MealPlanResponse(
 
         return new MealPlanResponse(
             meal.MealId,
+            meal.UserId,
             meal.MealName,
             meal.MealDescription,
             meal.PrepTimeMinutes,
